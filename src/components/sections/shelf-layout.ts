@@ -1,6 +1,6 @@
 import { projects, skills } from "./content"
 
-type Colour = "sand" | "steel" | "ember" | "ink"
+type Colour = "sand" | "steel" | "ember" | "seal" | "ink"
 
 const mix = (a: Colour, percent: number, b: Colour) =>
   `color-mix(in srgb, var(--color-${a}) ${percent}%, var(--color-${b}))`
@@ -13,22 +13,22 @@ export interface Tone {
 const SAND = "var(--color-sand)"
 const INK = "var(--color-ink)"
 
-// Tints and shades of the four palette colours for the filler books.
+// Tints and shades of the five palette colours for the filler books.
 const FILLER_TONES: Tone[] = [
-  { bg: "var(--color-steel)", fg: SAND },
-  { bg: mix("ember", 55, "ink"), fg: SAND },
+  { bg: "var(--color-steel)", fg: INK },
+  { bg: "var(--color-seal)", fg: SAND },
+  { bg: mix("ember", 58, "ink"), fg: SAND },
   { bg: mix("sand", 62, "steel"), fg: INK },
-  { bg: mix("steel", 62, "ink"), fg: SAND },
-  { bg: mix("ember", 72, "steel"), fg: INK },
-  { bg: mix("steel", 60, "sand"), fg: INK },
-  { bg: mix("ink", 55, "steel"), fg: SAND },
-  { bg: mix("sand", 78, "ember"), fg: INK },
+  { bg: mix("seal", 65, "ink"), fg: SAND },
+  { bg: mix("ember", 74, "steel"), fg: INK },
+  { bg: mix("steel", 65, "ink"), fg: SAND },
+  { bg: mix("sand", 76, "ember"), fg: INK },
 ]
 
 const PROJECT_TONES: Tone[] = [
+  { bg: "var(--color-seal)", fg: SAND },
   { bg: "var(--color-ember)", fg: INK },
-  { bg: SAND, fg: INK },
-  { bg: "var(--color-ember)", fg: INK },
+  { bg: "var(--color-seal)", fg: SAND },
   { bg: SAND, fg: INK },
 ]
 

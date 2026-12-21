@@ -118,10 +118,11 @@
 }
 
 @theme static {
-  --color-sand: #E9D9CA;
-  --color-steel: #4D6080;
-  --color-ember: #F4721E;
-  --color-ink: #1E2633;
+  --color-sand: #E0D0B6;
+  --color-steel: #8B9EA5;
+  --color-ember: #CC9E4C;
+  --color-seal: #6B2717;
+  --color-ink: #442C1B;
 }
 
 /* Cards: stepped pixel corners and dot screens, like the dithered hero.

@@ -170,11 +170,11 @@ function BookSpread({ project, getOrigin, closing, onRequestClose, onClosed, onD
           </div>
         </div>
 
-        <div className="flex items-center justify-center rounded-b-lg bg-steel p-5 sm:rounded-r-lg sm:rounded-bl-none sm:p-8">
+        <div className="flex items-center justify-center rounded-b-lg bg-seal p-5 sm:rounded-r-lg sm:rounded-bl-none sm:p-8">
           <img
             src={project.cover}
             alt={`${project.title} book cover`}
-            className="aspect-2/3 w-36 rounded-sm object-cover shadow-xl shadow-ink/40 sm:w-full sm:max-w-[250px]"
+            className="aspect-2/3 w-36 rounded-sm border-2 border-ink bg-sand object-cover shadow-xl shadow-ink/50 sm:w-full sm:max-w-[250px]"
           />
         </div>
 

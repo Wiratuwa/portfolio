@@ -50,12 +50,12 @@ export default function PreviewCard({ ref, shown, coverRef, onOpen, onPointerEnt
             </div>
 
             <div className="flex flex-1">
-              <div className="halftone flex w-28 shrink-0 items-center justify-center bg-steel p-3 text-sand sm:w-40 sm:p-4">
+              <div className="halftone flex w-28 shrink-0 items-center justify-center bg-seal p-3 text-sand sm:w-40 sm:p-4">
                 <img
                   ref={(el) => coverRef(i, el)}
                   src={project.cover}
                   alt={`${project.title} book cover`}
-                  className="aspect-2/3 w-full -rotate-3 border-2 border-ink object-cover shadow-[5px_5px_0_var(--color-ink)]"
+                  className="aspect-2/3 w-full -rotate-3 border-2 border-ink bg-sand object-cover shadow-[5px_5px_0_var(--color-ink)]"
                 />
               </div>
 

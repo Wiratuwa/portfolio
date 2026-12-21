@@ -3,8 +3,8 @@ export default function Lights() {
   return (
     <>
       <ambientLight intensity={1.25} />
-      <directionalLight color="#ffe2c4" intensity={2} position={[6, 10, 7]} />
-      <directionalLight color="#8fa8d8" intensity={0.8} position={[-8, 4, 2]} />
+      <directionalLight color="#f5e6cf" intensity={2} position={[6, 10, 7]} />
+      <directionalLight color="#b2c0c4" intensity={0.85} position={[-8, 4, 2]} />
     </>
   )
 }
