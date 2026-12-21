@@ -1,8 +1,7 @@
-export const INK = "#442C1B"
-export const SEAL = "#6B2717"
-export const SAND = "#E0D0B6"
-export const STEEL = "#8B9EA5"
-export const EMBER = "#CC9E4C"
+export const INK = "#1A1A1A"
+export const SAND = "#EBF4FA"
+export const STEEL = "#789D4A"
+export const EMBER = "#A5F2F3"
 
-/** Scenery only: muted shades of bistre and cadet gray, quieter than interactive pieces. */
-export const SHADE = { ground: "#352214", dark: "#4f3624", mid: "#6d7d83", light: "#8B9EA5", pale: "#b2c0c4" }
+/** Scenery only: muted shades of volcanic black and moss green, quieter than interactive pieces. */
+export const SHADE = { ground: "#242824", dark: "#313b2d", mid: "#567036", light: "#789D4A", pale: "#9ec076" }

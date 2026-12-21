@@ -50,7 +50,7 @@ export default function PreviewCard({ ref, shown, coverRef, onOpen, onPointerEnt
             </div>
 
             <div className="flex flex-1">
-              <div className="halftone flex w-28 shrink-0 items-center justify-center bg-seal p-3 text-sand sm:w-40 sm:p-4">
+              <div className="halftone flex w-28 shrink-0 items-center justify-center bg-steel p-3 text-ink sm:w-40 sm:p-4">
                 <img
                   ref={(el) => coverRef(i, el)}
                   src={project.cover}

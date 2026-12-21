@@ -127,7 +127,7 @@ export default function SceneCanvas({ motion, active, onMiss, children, tagsRef,
       <ambientLight intensity={1.5} />
       <directionalLight
         castShadow
-        color="#f5e6cf"
+        color="#eef6fb"
         intensity={2}
         position={[6, 10, 7]}
         shadow-mapSize={[1024, 1024]}
@@ -138,7 +138,7 @@ export default function SceneCanvas({ motion, active, onMiss, children, tagsRef,
         shadow-camera-bottom={-16}
         shadow-bias={-0.0005}
       />
-      <directionalLight color="#b2c0c4" intensity={0.85} position={[-8, 4, 2]} />
+      <directionalLight color="#a5f2f3" intensity={0.7} position={[-8, 4, 2]} />
       <CameraRig {...view} motion={motion} />
       <Tags anchors={view.layout.anchors} tagsRef={tagsRef} />
       {children}

@@ -89,7 +89,7 @@ export default function SkillsSection() {
               {list.map((skill) => (
                 <li key={skill.name} data-reveal-item>
                   <span
-                    className={`flex flex-col justify-center border-2 px-4 py-1.5 sm:min-h-20 sm:px-6 sm:py-3 ${skill.projects.length ? `border-transparent shadow-[5px_5px_0_rgb(68_44_27/0.35)] ${tone.tag}` : "border-current"}`}
+                    className={`flex flex-col justify-center border-2 px-4 py-1.5 sm:min-h-20 sm:px-6 sm:py-3 ${skill.projects.length ? `border-transparent shadow-[5px_5px_0_rgb(26_26_26/0.35)] ${tone.tag}` : "border-current"}`}
                   >
                     <span className="text-base font-bold tracking-tight sm:text-2xl lg:text-3xl">{skill.name}</span>
                     {skill.projects.length > 0 && (
@@ -111,7 +111,7 @@ export default function SkillsSection() {
                   src={project.cover}
                   alt=""
                   loading="lazy"
-                  className="aspect-2/3 h-full max-h-60 min-h-0 -rotate-2 border-2 border-ink bg-sand object-cover shadow-[5px_5px_0_rgb(68_44_27/0.38)] even:rotate-2 max-sm:max-h-28"
+                  className="aspect-2/3 h-full max-h-60 min-h-0 -rotate-2 border-2 border-ink bg-sand object-cover shadow-[5px_5px_0_rgb(26_26_26/0.38)] even:rotate-2 max-sm:max-h-28"
                 />
               ))}
               <span className="-mb-4 ml-auto text-[7rem] leading-[0.8] font-bold tracking-tighter opacity-15 select-none max-sm:hidden sm:-mb-8 sm:text-[11rem]">

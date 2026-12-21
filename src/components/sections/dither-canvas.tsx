@@ -3,13 +3,12 @@ import { animate } from "animejs"
 
 import { useMotion } from "./motion"
 
-// Darkest to lightest: bistre, seal brown, cadet gray, satin sheen gold, dun.
+// Darkest to lightest: volcanic black, moss green, glacial blue, steam white.
 const PALETTE = [
-  [68, 44, 27],
-  [107, 39, 23],
-  [139, 158, 165],
-  [204, 158, 76],
-  [224, 208, 182],
+  [26, 26, 26],
+  [120, 157, 74],
+  [165, 242, 243],
+  [235, 244, 250],
 ]
 const BAYER = [
   [0, 8, 2, 10],
