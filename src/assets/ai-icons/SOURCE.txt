@@ -1,0 +1,3 @@
+Source: @lobehub/icons-static-svg 1.107.0 (npm), files copied unmodified from package/icons/.
+The package is MIT licensed. The logos remain trademarks of their owners.
+qwen, openai, grok and kimi are the monochrome variants (fill="currentColor"): set the text colour on an inline copy.

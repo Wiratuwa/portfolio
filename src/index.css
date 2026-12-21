@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+/* Room enough for the stacked skill cards. */
+@custom-variant tall (@media (min-height: 640px));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Dark-first: the same values apply with or without .dark.
+   Steel is for surfaces and shapes only, never for text. */
+:root,
+.dark {
+    --background: var(--color-ink);
+    --foreground: var(--color-sand);
+    --card: var(--color-steel);
+    --card-foreground: var(--color-sand);
+    --popover: var(--color-ink);
+    --popover-foreground: var(--color-sand);
+    --primary: var(--color-ember);
+    --primary-foreground: var(--color-ink);
+    --secondary: var(--color-steel);
+    --secondary-foreground: var(--color-sand);
+    --muted: var(--color-steel);
+    --muted-foreground: color-mix(in srgb, var(--color-sand) 78%, var(--color-ink));
+    --accent: var(--color-ember);
+    --accent-foreground: var(--color-ink);
+    --destructive: var(--color-ember);
+    --border: color-mix(in srgb, var(--color-sand) 15%, transparent);
+    --input: color-mix(in srgb, var(--color-sand) 22%, transparent);
+    --ring: var(--color-ember);
+    --chart-1: var(--color-ember);
+    --chart-2: var(--color-steel);
+    --chart-3: var(--color-sand);
+    --chart-4: var(--color-ember);
+    --chart-5: var(--color-steel);
+    --radius: 0.625rem;
+    --sidebar: var(--color-ink);
+    --sidebar-foreground: var(--color-sand);
+    --sidebar-primary: var(--color-ember);
+    --sidebar-primary-foreground: var(--color-ink);
+    --sidebar-accent: var(--color-steel);
+    --sidebar-accent-foreground: var(--color-sand);
+    --sidebar-border: color-mix(in srgb, var(--color-sand) 15%, transparent);
+    --sidebar-ring: var(--color-ember);
+    color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    }
+  /* Set by motion.ts from the toggle and prefers-reduced-motion. */
+  html[data-motion="off"] {
+    scroll-behavior: auto;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ember);
+    outline-offset: 3px;
+    }
+}
+
+@theme static {
+  --color-sand: #E9D9CA;
+  --color-steel: #4D6080;
+  --color-ember: #F4721E;
+  --color-ink: #1E2633;
+}
+
+/* Cards: stepped pixel corners and dot screens, like the dithered hero.
+   --px is the size of one step. Clipping removes box shadows and outer focus
+   rings, so put drop-shadow on a wrapper and inset any focus ring. */
+@utility pixel-corners {
+  --a: var(--px, 6px);
+  --b: calc(var(--a) * 2);
+  clip-path: polygon(
+    0 var(--b), var(--a) var(--b), var(--a) var(--a), var(--b) var(--a), var(--b) 0,
+    calc(100% - var(--b)) 0, calc(100% - var(--b)) var(--a), calc(100% - var(--a)) var(--a), calc(100% - var(--a)) var(--b), 100% var(--b),
+    100% calc(100% - var(--b)), calc(100% - var(--a)) calc(100% - var(--b)), calc(100% - var(--a)) calc(100% - var(--a)), calc(100% - var(--b)) calc(100% - var(--a)), calc(100% - var(--b)) 100%,
+    var(--b) 100%, var(--b) calc(100% - var(--a)), var(--a) calc(100% - var(--a)), var(--a) calc(100% - var(--b)), 0 calc(100% - var(--b))
+  );
+}
+
+@utility halftone {
+  background-image: radial-gradient(color-mix(in srgb, currentColor 24%, transparent) 1px, transparent 1.6px);
+  background-size: 8px 8px;
+}
+
+/* The orange dot is the pointer; site-chrome.tsx sets the attribute only while
+   the dot is on screen, so the system arrow never disappears without it. */
+html[data-cursor],
+html[data-cursor] * {
+  cursor: none !important;
+}
+/* A native drag would bring the arrow back and freeze the dot. */
+html[data-cursor] :is(a, img) {
+  -webkit-user-drag: none;
+}
+
+/* While the hero name is flying in, the nav keeps its space empty. */
+html[data-name="flying"] [data-dock] {
+  opacity: 0;
+}
+
+/* Motion off also stops CSS transitions and keyframe animations. */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation: none !important;
+}
