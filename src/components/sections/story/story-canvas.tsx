@@ -7,9 +7,7 @@ import { Plane, Vector3, type Group, type Material, type Mesh, type Object3D } f
 import { aiTools } from "../content"
 import AiIcon from "./ai-icon"
 import { ContactBrain } from "./contact-brain"
-import { Pages, Ping, Stack, Untangle, Wind } from "./effects/finger-effects"
-import { Cluster, EMBER, Glow, INK } from "./effects/kit"
-import { Morphing, NodeMap, Tiles } from "./effects/main-effects"
+import { Glow, INK } from "./effects/kit"
 import Hand from "./hand/hand"
 import Lights from "./hand/lights"
 import type { PoseName } from "./hand/poses"
@@ -19,15 +17,13 @@ import Stations from "./stations"
 import { CONTACT } from "./timing"
 import { measureTown, type Town } from "./town"
 
-/** One effect per assistant, in the order of `aiTools`, played above the hand. */
-const EFFECTS = [NodeMap, Tiles, Morphing, Untangle, Ping, Stack, Pages, Wind]
-
 type Refs = {
   stageRef: RefObject<Stage>
   iconsRef: RefObject<(HTMLDivElement | null)[]>
   tipsRef: RefObject<(Object3D | null)[]>
   /** What the visitor is hovering, focusing or has just picked. */
   inputRef: RefObject<Input>
+  pointerRef: RefObject<{ x: number; y: number; active: boolean }>
   brainRef: RefObject<ContactBrain>
   marksRef: RefObject<HTMLDivElement | null>
 }
@@ -42,14 +38,12 @@ type Input = {
 /** Shortest way round from one angle to another. */
 const turnTo = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from))
 
-function Story({ stageRef, iconsRef, tipsRef, inputRef, brainRef, marksRef }: Refs) {
+function Story({ stageRef, iconsRef, tipsRef, inputRef, pointerRef, brainRef, marksRef }: Refs) {
   const [pose, setPose] = useState<PoseName>("open")
   const [town, setTown] = useState<Town | null>(null)
   const hand = useRef<Group>(null)
   const turn = useRef<Group>(null)
   const portal = useRef<Group>(null)
-  const glows = useRef<(Mesh | null)[]>([])
-  const burst = useRef<Group>(null)
   const clipRef = useRef<Plane>(null)
   const clippedRef = useRef(false)
   const litRef = useRef(-1)
@@ -58,7 +52,6 @@ function Story({ stageRef, iconsRef, tipsRef, inputRef, brainRef, marksRef }: Re
   const swing = useRef({ angle: 0, speed: 0, ready: false })
   const arrivedRef = useRef(0)
   const entranceRef = useRef(0)
-  const playRef = useRef(0)
 
   useEffect(
     () => () => document.querySelectorAll("[data-lit], [data-pointed]").forEach((el) => {
@@ -85,18 +78,12 @@ function Story({ stageRef, iconsRef, tipsRef, inputRef, brainRef, marksRef }: Re
       setTown(measureTown(grid, stage.size))
     }
 
-    // A hovered or picked assistant takes over from the scroll.
+    // Keep subtle station highlight on hover/focus without animating the hand to point at AIs.
     input.picked.left -= delta
     const held = input.station >= 0 ? input.station : input.picked.left > 0 ? input.picked.index : -1
-    if (held !== heldRef.current) playRef.current = 0
     heldRef.current = held
     if (held >= 0 && stage.arrive === 0 && stage.appear > 0.9) {
-      playRef.current += delta
-      stage.powers.forEach((power) => (power.show = 0))
-      stage.powers[held] = { show: Math.min(1, playRef.current * 4), t: Math.min(1, playRef.current * 0.9) }
       stage.lit = held
-      stage.pose = "point"
-      stage.aim = anchors.stations[held] ?? null
     }
 
     // Landed in Contact: the hand has a mind of its own.
@@ -118,14 +105,20 @@ function Story({ stageRef, iconsRef, tipsRef, inputRef, brainRef, marksRef }: Re
     }
     arrivedRef.current = stage.arrive
 
-    // Turn towards the target with a wind-up and a little overshoot.
+    // Turn towards the target (or the cursor once the hand has spawned) with a wind-up and a little overshoot.
     let target = stage.angle
+    const pointer = pointerRef.current
+    const followCursor = pointer.active && stage.scale > 0.01 && stage.clip === null && stage.arrive === 0
     if (stage.aim) {
       const r = stage.aim.getBoundingClientRect()
       const dx = r.left + r.width / 2 - stage.x
       const up = stage.y - (r.top + r.height / 2)
       // The index finger sits left of the middle of the palm.
       target = Math.atan2(-dx, up) - Math.asin(Math.min(0.5, (0.5 * stage.size) / Math.max(1, Math.hypot(dx, up))))
+    } else if (followCursor) {
+      const dx = pointer.x - stage.x
+      const up = stage.y - pointer.y
+      target = Math.atan2(-dx, up)
     }
     const s = swing.current
     if (!s.ready) Object.assign(s, { angle: target, ready: true })
@@ -169,21 +162,6 @@ function Story({ stageRef, iconsRef, tipsRef, inputRef, brainRef, marksRef }: Re
     ring.position.set(px, py, 0)
     ring.scale.set(stage.size * 1.9 * stage.portal.open, stage.size * 0.5 * stage.portal.open, 1)
 
-    glows.current.forEach((glow, i) => {
-      const tip = tipsRef.current[i]
-      const amount = stage.glow[i]
-      glow!.visible = amount > 0.01 && Boolean(tip)
-      if (!glow!.visible) return
-      tip!.getWorldPosition(glow!.position)
-      glow!.position.z += stage.size
-      glow!.scale.setScalar(stage.size * (0.13 + stage.flare * 0.1) * amount * (1 + Math.sin(clock.elapsedTime * 5 + i) * 0.12))
-    })
-
-    const flash = burst.current!
-    flash.visible = stage.flare > 0.02
-    flash.position.set(x, y, 0)
-    flash.scale.setScalar(stage.size * (1 + stage.flare * 2.2))
-
     // Question marks bob beside the hand while it cannot decide.
     const marks = marksRef.current
     if (marks) {
@@ -214,17 +192,6 @@ function Story({ stageRef, iconsRef, tipsRef, inputRef, brainRef, marksRef }: Re
           <Glow opacity={0.6} />
         </mesh>
       </group>
-      {/* Lines radiating behind the fist at the finale. */}
-      <group ref={burst}>
-        {Array.from({ length: 16 }, (_, i) => (
-          <group key={i} rotation-z={(i / 16) * Math.PI * 2}>
-            <mesh position-y={i % 2 ? 0.9 : 0.98}>
-              <planeGeometry args={[0.045, i % 2 ? 0.16 : 0.28]} />
-              <Glow />
-            </mesh>
-          </group>
-        ))}
-      </group>
       {town && <Stations town={town} stageRef={stageRef} heldRef={heldRef} iconsRef={iconsRef} />}
       {/* The hand is placed in pixels, so it sits in groups of its own. */}
       <group ref={hand}>
@@ -233,17 +200,6 @@ function Story({ stageRef, iconsRef, tipsRef, inputRef, brainRef, marksRef }: Re
         </group>
       </group>
       <Trail tipsRef={tipsRef} digit={1} width={12} />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <mesh key={i} ref={(node) => void (glows.current[i] = node)}>
-          <ringGeometry args={[0.45, 1, 24]} />
-          <meshBasicMaterial color={EMBER} transparent opacity={0.9} depthWrite={false} />
-        </mesh>
-      ))}
-      {EFFECTS.map((Effect, i) => (
-        <Cluster key={i} stageRef={stageRef} index={i} at={[0, 2.85]}>
-          <Effect stageRef={stageRef} />
-        </Cluster>
-      ))}
     </>
   )
 }
@@ -256,6 +212,7 @@ export default function StoryCanvas({ shown }: { shown: boolean }) {
   const iconsRef = useRef<(HTMLDivElement | null)[]>([])
   const tipsRef = useRef<(Object3D | null)[]>([])
   const inputRef = useRef<Input>({ station: -1, button: null, picked: { index: -1, left: 0 } })
+  const pointerRef = useRef({ x: 0, y: 0, active: false })
   const brainRef = useRef(new ContactBrain())
   const marksRef = useRef<HTMLDivElement>(null)
   const copiedRef = useRef<HTMLDivElement>(null)
@@ -300,6 +257,12 @@ export default function StoryCanvas({ shown }: { shown: boolean }) {
         ease: "outBack",
       })
     }
+    const move = (e: PointerEvent) => {
+      pointerRef.current.x = e.clientX
+      pointerRef.current.y = e.clientY
+      pointerRef.current.active = true
+    }
+    window.addEventListener("pointermove", move, { passive: true })
     document.addEventListener("pointerover", over)
     document.addEventListener("pointerout", out)
     document.addEventListener("focusin", focus)
@@ -307,6 +270,7 @@ export default function StoryCanvas({ shown }: { shown: boolean }) {
     document.addEventListener("click", click)
     addEventListener("contact:copied", copied)
     return () => {
+      window.removeEventListener("pointermove", move)
       document.removeEventListener("pointerover", over)
       document.removeEventListener("pointerout", out)
       document.removeEventListener("focusin", focus)
@@ -330,7 +294,7 @@ export default function StoryCanvas({ shown }: { shown: boolean }) {
         }}
       >
         <Lights />
-        <Story stageRef={stageRef} iconsRef={iconsRef} tipsRef={tipsRef} inputRef={inputRef} brainRef={brainRef} marksRef={marksRef} />
+        <Story stageRef={stageRef} iconsRef={iconsRef} tipsRef={tipsRef} inputRef={inputRef} pointerRef={pointerRef} brainRef={brainRef} marksRef={marksRef} />
       </Canvas>
       {aiTools.map(({ id }, i) => (
         <div key={id} ref={(node) => void (iconsRef.current[i] = node)} className="invisible absolute top-0 left-0">

@@ -42,7 +42,7 @@ export default function AiSection() {
         <>
           {/* Room for the portal and the hand's arrival, right under the Skills cards. */}
           <div data-hand="top" className="h-[70svh]" />
-          <div data-hand="runway" className="h-[350svh]">
+          <div data-hand="runway" className="h-[calc(100svh-4.75rem)] sm:h-[calc(100svh-4rem)]">
             <div
               data-hand="scene"
               className="sticky top-[4.75rem] flex h-[calc(100svh-4.75rem)] flex-col px-3 pt-3 pb-2 sm:top-16 sm:h-[calc(100svh-4rem)] sm:px-8 lg:px-12"

@@ -123,34 +123,8 @@ export function computeStage(a: Anchors, stage: Stage, vh: number) {
     stage.y = mix(exit, middle, join)
   }
 
-  // The pinned scene: one assistant after another, then the finale.
-  const p = (stickTop - runway.top) / (runway.height - scene.height)
-  const total = SCROLL.turns.reduce((sum, n) => sum + n, SCROLL.finale)
-  let u = p * total
-  if (p > 0) {
-    const i = SCROLL.turns.findIndex((n) => (u < n ? true : ((u -= n), false)))
-    if (i >= 0) {
-      const t = u / SCROLL.turns[i]
-      stage.lit = i
-      const power = stage.powers[i]
-      power.show = ramp(t, [0, 0.2]) * (1 - ramp(t, [0.88, 1]))
-      power.t = ramp(t, [0.08, 0.75])
-      if (i === 1) {
-        stage.pose = t < SCROLL.snapAt ? "snapReady" : "snap"
-        power.t = ramp(t, [SCROLL.snapAt, 0.8])
-      } else if (i !== 2) {
-        stage.pose = "point"
-        stage.aim = a.stations[i] ?? null
-        stage.jab = i === 0 ? 1 : 0
-      }
-    } else {
-      const f = clamp(u / SCROLL.finale)
-      stage.gather = ramp(f, [0.5, 0.9])
-      stage.glow = stage.glow.map((_, k) => ramp(f, [k * 0.07, k * 0.07 + 0.12]) * (1 - stage.gather))
-      stage.flare = Math.sin(Math.PI * clamp((f - 0.35) / 0.55))
-      if (f > 0.65) stage.pose = "fist"
-    }
-  }
+  // The pinned scene sits still while the hand waits in the middle and follows the cursor.
+  void runway
 
   // The flight down to Contact.
   stage.arrive = 0
