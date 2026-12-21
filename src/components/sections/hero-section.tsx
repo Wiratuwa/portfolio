@@ -51,7 +51,7 @@ export default function HeroSection() {
             <span key={line} data-line className="block">{line}</span>
           ))}
         </p>
-        <p data-line className="text-[11px] font-semibold tracking-[0.25em] uppercase">
+        <p data-line className="text-[11px] font-semibold tracking-[0.25em] text-sand/85 uppercase">
           {profile.role} · {profile.year}
         </p>
       </div>
@@ -60,7 +60,7 @@ export default function HeroSection() {
         <a
           href="#projects"
           data-press="3"
-          className="inline-flex min-h-14 items-center rounded-full border border-sand/30 bg-ink/40 px-10 text-lg font-semibold backdrop-blur-md"
+          className="inline-flex min-h-14 items-center rounded-full border border-sand/30 bg-ink/45 px-10 text-lg font-semibold backdrop-blur-md transition-[border-color,background-color,color,transform] duration-200 hover:border-ember hover:bg-ember hover:text-ink"
         >
           Enter
         </a>
@@ -69,7 +69,7 @@ export default function HeroSection() {
           aria-pressed={motion}
           disabled={reducedBySystem}
           onClick={() => setMotion(!motion)}
-          className="min-h-8 cursor-pointer rounded-full bg-ink/70 px-3 text-xs font-medium disabled:cursor-default"
+          className="min-h-8 cursor-pointer rounded-full border border-sand/15 bg-ink/70 px-3.5 text-xs font-medium text-sand/80 transition-colors duration-200 hover:border-sand/40 hover:text-sand disabled:cursor-default disabled:hover:border-sand/15 disabled:hover:text-sand/80"
         >
           Motion {motion ? "on" : "off"}
           {reducedBySystem && " (system setting)"}

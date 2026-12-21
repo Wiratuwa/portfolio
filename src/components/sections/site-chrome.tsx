@@ -70,7 +70,7 @@ function Nav() {
       <nav
         aria-label="Primary"
         inert={!shown}
-        className={`fixed inset-x-0 top-0.5 z-40 flex flex-wrap items-center justify-between gap-x-4 border-b border-sand/10 bg-ink/85 px-4 py-2 text-sand backdrop-blur-md transition-[translate,opacity] duration-500 sm:px-8 ${shown ? "" : "-translate-y-full opacity-0"}`}
+        className={`fixed inset-x-0 top-0.5 z-40 flex flex-wrap items-center justify-between gap-x-4 border-b border-sand/12 bg-ink/88 px-5 py-2 text-sand backdrop-blur-md transition-[translate,opacity] duration-500 sm:px-8 lg:px-12 ${shown ? "" : "-translate-y-full opacity-0"}`}
       >
         <a href="#top" className="text-sm font-bold tracking-[-0.03em] whitespace-nowrap">
           <span data-dock className="inline-block">{profile.firstName}</span>{" "}
@@ -82,7 +82,7 @@ function Nav() {
               <a
                 href={`#${id}`}
                 aria-current={i === current ? "location" : undefined}
-                className="group flex min-h-9 items-center gap-1.5 px-1.5 text-sm"
+                className="group flex min-h-9 items-center gap-1.5 px-1.5 text-sm font-medium text-sand/75 transition-colors duration-200 hover:text-sand aria-[current]:font-semibold aria-[current]:text-sand"
               >
                 <span className="decoration-ember decoration-2 underline-offset-8 group-aria-[current]:underline">
                   {label}

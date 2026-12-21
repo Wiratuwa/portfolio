@@ -58,7 +58,7 @@ export default function MarqueeStrip() {
       role="region"
       aria-label="Skills and tools"
       tabIndex={motion ? undefined : 0}
-      className={`border-y border-sand/15 bg-ink py-6 text-[clamp(3rem,8vw,7rem)] leading-none font-bold tracking-tighter text-sand ${motion ? "overflow-hidden" : "overflow-x-auto"}`}
+      className={`border-y border-sand/15 bg-ink py-4 text-[clamp(2.5rem,6.5vw,5.5rem)] leading-none font-bold tracking-tighter text-sand sm:py-5 ${motion ? "overflow-hidden" : "overflow-x-auto"}`}
     >
       <div ref={trackRef} className={`flex w-max ${motion ? "will-change-transform" : ""}`}>
         <Row />

@@ -400,17 +400,17 @@ export default function ProjectsSection() {
       id="projects"
       ref={rootRef}
       aria-labelledby="projects-title"
-      className="overflow-x-clip bg-ink py-20 text-sand lg:py-28"
+      className="overflow-x-clip bg-ink py-14 text-sand lg:py-20"
     >
       <div className="flex flex-wrap items-end justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <SectionTitle id="projects-title">Projects</SectionTitle>
-        <p data-reveal className="text-sm">Hover or tap a book</p>
+        <p data-reveal className="text-sm text-sand/70">Hover or tap a book</p>
       </div>
 
       {/* The shelf runs edge to edge; the card floats over it. */}
       <div
         ref={stageRef}
-        className="relative mt-8"
+        className="relative mt-6"
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) hide()
         }}

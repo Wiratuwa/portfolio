@@ -41,17 +41,17 @@ export default function ContactSection() {
       id="contact"
       ref={rootRef}
       aria-labelledby="contact-title"
-      className="overflow-hidden bg-ink px-5 pt-20 pb-8 text-sand sm:px-8 lg:px-12 lg:pt-28"
+      className="overflow-hidden bg-ink px-5 pt-14 pb-6 text-sand sm:px-8 lg:px-12 lg:pt-20"
     >
       <div className="mx-auto max-w-6xl">
         <div className={animated ? "flex flex-col items-center gap-6 text-center" : "grid items-end gap-6 md:grid-cols-2"}>
           <SectionTitle id="contact-title">Contact</SectionTitle>
-          <p className={`max-w-[44ch] text-lg ${animated ? "" : "md:justify-self-end"}`}>
+          <p className={`max-w-[44ch] text-base leading-relaxed text-sand/75 sm:text-lg ${animated ? "" : "md:justify-self-end"}`}>
             Open to internships, research collaborations, and backend or ML/IoT engineering projects.
           </p>
         </div>
 
-        <p className={`mt-12 border-y border-sand/20 py-8 ${animated ? "text-center" : ""}`}>
+        <p className={`mt-8 border-y border-sand/15 py-6 ${animated ? "text-center" : ""}`}>
           <a
             href={mailtoHref}
             data-hand="email"
@@ -62,7 +62,7 @@ export default function ContactSection() {
           </a>
         </p>
 
-        {animated && <div data-hand="landing" aria-hidden="true" className="h-80 sm:h-[22rem]" />}
+        {animated && <div data-hand="landing" aria-hidden="true" className="h-52 sm:h-60" />}
 
         <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 ${animated ? "justify-center" : "mt-8"}`}>
           <a
@@ -71,7 +71,7 @@ export default function ContactSection() {
             rel="noopener noreferrer"
             data-press="3"
             data-hand="button"
-            className="pixel-corners inline-flex min-h-14 items-center bg-ember px-8 text-lg font-bold text-ink [--px:3px] focus-visible:-outline-offset-4 focus-visible:outline-ink"
+            className="pixel-corners inline-flex min-h-13 items-center bg-ember px-8 text-base font-bold text-ink transition-[filter,transform] duration-200 [--px:3px] hover:brightness-110 active:translate-y-px focus-visible:-outline-offset-4 focus-visible:outline-ink sm:text-lg"
           >
             Write in Gmail
           </a>
@@ -81,7 +81,7 @@ export default function ContactSection() {
             data-react="copy"
             type="button"
             onClick={copyEmail}
-            className="min-h-12 cursor-pointer font-semibold underline decoration-ember decoration-2 underline-offset-8"
+            className="min-h-12 cursor-pointer font-semibold text-sand/90 underline decoration-ember decoration-2 underline-offset-8 transition-colors duration-200 hover:text-sand"
           >
             <span aria-live="polite">{COPY_LABELS[copy]}</span>
           </button>
@@ -93,7 +93,7 @@ export default function ContactSection() {
                   data-hand="button"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center font-semibold underline decoration-sand/40 decoration-2 underline-offset-8 hover:decoration-ember"
+                  className="inline-flex min-h-12 items-center font-semibold text-sand/85 underline decoration-sand/35 decoration-2 underline-offset-8 transition-colors duration-200 hover:text-sand hover:decoration-ember"
                 >
                   {label}
                 </a>
@@ -102,12 +102,12 @@ export default function ContactSection() {
           </ul>
         </div>
 
-        <p className={`mt-16 text-sm ${animated ? "text-center" : ""}`}>
+        <p className={`mt-10 text-sm text-sand/60 ${animated ? "text-center" : ""}`}>
           © {profile.year} {profile.name}.
         </p>
       </div>
 
-      <p aria-hidden="true" className="mt-8 text-center text-[19vw] leading-[0.85] font-bold tracking-[-0.065em] select-none">
+      <p aria-hidden="true" className="mt-6 text-center text-[18vw] leading-[0.84] font-bold tracking-[-0.065em] text-sand/90 select-none">
         <span className="block">{profile.firstName}</span>
         <span className="block">{profile.lastName}</span>
       </p>

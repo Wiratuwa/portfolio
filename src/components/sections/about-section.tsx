@@ -45,7 +45,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
  */
 function layout(width: number, active: number) {
   const wide = width >= WIDE
-  const height = wide ? clamp(Math.round(window.innerHeight * 0.72), 420, 620) : clamp(width, 300, 420)
+  const height = wide ? clamp(Math.round(window.innerHeight * 0.62), 380, 540) : clamp(width, 280, 380)
   const open = wide ? Math.min(height, Math.round(width * 0.55)) : height
   const closed = wide ? (width - open) / (PANELS.length - 1) : CLOSED_HEIGHT
   const panel = wide ? { width: open, height } : { width, height }
@@ -113,8 +113,8 @@ function Gallery() {
     <ul
       ref={ref}
       aria-label="Paintings"
-      className="relative mt-12 overflow-hidden"
-      style={{ height: ready ? view.size : 480 }}
+      className="relative mt-8 overflow-hidden"
+      style={{ height: ready ? view.size : 420 }}
     >
       {ready &&
         PANELS.map(({ tags, note }, i) => {
@@ -228,13 +228,13 @@ export default function AboutSection() {
   }, [motion])
 
   return (
-    <section id="about" ref={rootRef} aria-labelledby="about-title" className="bg-ink py-20 text-sand lg:py-28">
+    <section id="about" ref={rootRef} aria-labelledby="about-title" className="bg-ink py-14 text-sand lg:py-20">
       <div className="px-5 sm:px-8 lg:px-12">
         <SectionTitle id="about-title">Six tiles, one person.</SectionTitle>
 
         <p
           ref={statementRef}
-          className="mt-12 max-w-[20em] text-[clamp(1.75rem,3.9vw,3.75rem)] leading-[1.22] font-medium tracking-[-0.025em] text-pretty [&_em]:font-semibold [&_em]:text-ember [&_em]:not-italic"
+          className="mt-8 max-w-[20em] text-[clamp(1.75rem,3.8vw,3.5rem)] leading-[1.18] font-medium tracking-[-0.025em] text-pretty [&_em]:font-semibold [&_em]:text-ember [&_em]:not-italic"
         >
           {WORDS.map((parts, i) => (
             <Fragment key={i}>
@@ -246,7 +246,7 @@ export default function AboutSection() {
           ))}
         </p>
 
-        <div data-reveal className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-sand/20 pt-5">
+        <div data-reveal className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-sand/15 pt-4">
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold tracking-[0.18em] uppercase">
             {[...profile.stackLine.split(" · "), String(profile.year)].map((item, i) => (
               <li key={item} className="flex items-center gap-4 tabular-nums">
@@ -255,7 +255,7 @@ export default function AboutSection() {
               </li>
             ))}
           </ul>
-          <p className="text-sm">Hover or tap a painting</p>
+          <p className="text-sm text-sand/70">Hover or tap a painting</p>
         </div>
       </div>
 

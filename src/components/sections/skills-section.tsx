@@ -51,18 +51,18 @@ export default function SkillsSection() {
       id="skills"
       ref={rootRef}
       aria-labelledby="skills-title"
-      className="bg-ink px-3 pt-20 pb-4 text-sand sm:px-8 lg:px-12 lg:pt-28"
+      className="bg-ink px-5 pt-14 pb-2 text-sand sm:px-8 lg:px-12 lg:pt-20"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 px-2 sm:px-0">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <SectionTitle id="skills-title">Skills</SectionTitle>
-        <p data-reveal className="text-sm">Filled tags were used in the projects above</p>
+        <p data-reveal className="text-sm text-sand/70">Filled tags were used in the projects above</p>
       </div>
 
       {/*
         Cards stick one below the other, leaving each heading showing. Their
         heights shrink by one heading each, so they all let go together.
       */}
-      <ol className="mt-12 -mb-6 flow-root [--card:25rem] [--tab:3rem] sm:[--card:20rem] sm:[--tab:3.25rem]">
+      <ol className="mt-8 -mb-6 flow-root [--card:22rem] [--tab:3rem] sm:[--card:18.5rem] sm:[--tab:3.25rem]">
         {CARDS.map(({ group, list, projects: used, tone }, i) => (
           <li
             key={group}
@@ -73,7 +73,7 @@ export default function SkillsSection() {
               <button
                 type="button"
                 onClick={bringForward}
-                className="flex h-(--tab) w-full cursor-pointer items-center gap-3 px-4 text-left -outline-offset-4 [outline-color:currentColor] sm:gap-6 sm:px-8"
+                className="flex h-(--tab) w-full cursor-pointer items-center gap-3 px-4 text-left -outline-offset-4 transition-opacity duration-200 hover:opacity-85 [outline-color:currentColor] sm:gap-6 sm:px-8"
               >
                 <span className="text-sm font-semibold tabular-nums">{pad(i + 1)}</span>
                 <span className="text-2xl font-bold tracking-tight sm:text-3xl">{group}</span>

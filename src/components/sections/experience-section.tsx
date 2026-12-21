@@ -21,7 +21,7 @@ export default function ExperienceSection() {
       id="experience"
       ref={rootRef}
       aria-labelledby="experience-title"
-      className="bg-ink px-3 py-20 text-sand sm:px-8 lg:px-12 lg:py-28"
+      className="bg-ink px-5 py-14 text-sand sm:px-8 lg:px-12 lg:py-20"
     >
       <div>
         <Diorama
@@ -32,7 +32,7 @@ export default function ExperienceSection() {
           plan={planRoad}
         />
 
-        <div className="mt-16">
+        <div className="mt-12">
           <Diorama
             heading={
               <h3 className="text-3xl leading-[1.2] font-semibold tracking-tight sm:text-4xl">

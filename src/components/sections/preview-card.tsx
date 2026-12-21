@@ -71,7 +71,7 @@ export default function PreviewCard({ ref, shown, coverRef, onOpen, onPointerEnt
                   type="button"
                   data-press="2"
                   onClick={onOpen}
-                  className="pixel-corners mt-auto min-h-11 w-full cursor-pointer bg-ember px-5 text-sm font-bold tracking-[0.2em] text-ink uppercase -outline-offset-6 [--px:3px] [outline-color:var(--color-ink)]"
+                  className="pixel-corners mt-auto min-h-11 w-full cursor-pointer bg-ember px-5 text-sm font-bold tracking-[0.2em] text-ink uppercase transition-[filter,transform] duration-200 -outline-offset-6 [--px:3px] [outline-color:var(--color-ink)] hover:brightness-110 active:translate-y-px"
                 >
                   Open
                 </button>

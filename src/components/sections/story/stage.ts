@@ -85,9 +85,9 @@ export function computeStage(a: Anchors, stage: Stage, vh: number) {
   const stickTop = parseFloat(getComputedStyle(a.scene).top) || 0
   let size = handSize(core)
 
-  // The middle of the pinned scene: where the hand lives while it works.
+  // The middle of the AI scene's center column, tracked live on screen.
   const x = core.left + core.width / 2
-  const middle = stickTop + (core.top - scene.top) + core.height / 2 + size * 0.3
+  const middle = core.top + core.height / 2 + size * 0.25
 
   stage.x = x
   stage.y = middle

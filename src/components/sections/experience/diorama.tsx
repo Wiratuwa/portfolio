@@ -36,7 +36,7 @@ function useStageSize(ref: RefObject<HTMLDivElement | null>, shown: boolean) {
     const stage = ref.current
     if (!stage || !shown) return
     const measure = () => {
-      const next = { width: stage.clientWidth, maxHeight: Math.max(420, innerHeight - 120) }
+      const next = { width: stage.clientWidth, maxHeight: Math.max(380, Math.min(540, innerHeight - 180)) }
       setSize((last) => (last.width === next.width && last.maxHeight === next.maxHeight ? last : next))
     }
     measure()
@@ -143,7 +143,7 @@ export default function Diorama({ heading, label, entries, Scene, plan }: Props)
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4 px-2 sm:px-0">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         {heading}
         {!failed && (
           <button
@@ -154,7 +154,7 @@ export default function Diorama({ heading, label, entries, Scene, plan }: Props)
               setHovered(null)
               setWantsList((value) => !value)
             }}
-            className="min-h-11 cursor-pointer border-2 border-sand/40 px-4 font-semibold hover:border-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember aria-pressed:border-ember aria-pressed:bg-ember aria-pressed:text-ink"
+            className="min-h-10 cursor-pointer border border-sand/30 px-4 text-sm font-semibold text-sand/90 transition-colors duration-200 hover:border-ember hover:text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember aria-pressed:border-ember aria-pressed:bg-ember aria-pressed:text-ink"
           >
             View as list
           </button>
@@ -162,12 +162,10 @@ export default function Diorama({ heading, label, entries, Scene, plan }: Props)
       </div>
 
       {listView ? (
-        <div className="px-2 sm:px-0">
-          <EntryList entries={entries} label={label} />
-        </div>
+        <EntryList entries={entries} label={label} />
       ) : (
         <div onKeyDown={arrows}>
-          <div className="relative mt-6">
+          <div className="relative mt-5">
             <div ref={stageRef} aria-hidden="true" className={`relative overflow-hidden ${selected ? ZOOMED_EDGES : ""}`} style={{ height: layout?.height ?? 420 }}>
               {near && layout && (
                 <SceneBoundary onFail={() => setFailed(true)}>
@@ -193,7 +191,7 @@ export default function Diorama({ heading, label, entries, Scene, plan }: Props)
                   ref={(tag) => {
                     tagsRef.current[i] = tag
                   }}
-                  className="pointer-events-none invisible absolute top-0 left-0 z-10 w-max max-w-44 bg-ink/85 px-2 py-0.5 text-center text-sm leading-snug"
+                  className="pointer-events-none invisible absolute top-0 left-0 z-10 w-max max-w-44 border border-sand/12 bg-ink/88 px-2.5 py-1 text-center text-sm leading-snug backdrop-blur-xs"
                 >
                   <span className="block font-semibold text-ember tabular-nums">{when}</span>
                   <span className="block font-medium">{short}</span>
